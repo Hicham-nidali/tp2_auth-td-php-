@@ -1,0 +1,18 @@
+Exercice 3 — Connexion & Sessions:
+
+1. Message vague ? Pour ne pas aider un attaquant à deviner si l'email existe ou non dans la base.
+
+2. Supprimer true de session_regenerate_id() ? L'ancienne session reste sur le serveur, un attaquant peut encore l'utiliser. Avec true elle est supprimée.
+
+3. Ne pas stocker le mot de passe en session ? Si quelqu'un vole la session il aura le mot de passe. On stocke seulement user_id et user_nom, c'est suffisant.
+
+Exercice 4 — Protection des pages:
+
+1. $_SESSION = [] avant session_destroy() ?
+Car session_destroy() seul ne vide pas les données en mémoire, donc on vide d'abord avec [].
+
+2. htmlspecialchars() sur le nom ?
+Pour éviter les attaques XSS, si le nom contient <script> il sera affiché comme texte et pas exécuté.
+
+3. Oublier exit après header('Location:') ?
+Le code continue à s'exécuter même après la redirection, ce qui peut causer des failles de sécurité.
